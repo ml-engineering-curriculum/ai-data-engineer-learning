@@ -1,3 +1,5 @@
 # Dataset Versioning, Lineage, and Reproducibility quizzes
 
-Authored under the autonomous fill-in loop.
+| # | Title | Coverage | Questions |
+|---|---|---|---|
+| [01](quiz-01-dataset-versioning-lineage-reproducibility.md) | Dataset Versioning, Lineage, and Reproducibility | Chapters 01–09 | 10 MCQ |

@@ -1,5 +1,7 @@
 # Labs for mod-112-cross-functional-data-program-and-communication (Cross-Functional Data Program, Dataset Cards, and Communication)
 
-Planned labs:
+Labs are guided, step-by-step hands-on sessions that exercise a sub-skill from the chapters in isolation. They are smaller than the module's exercises (which combine sub-skills into a full deliverable) and do not duplicate them.
 
-- `lab-01` — lab-01
+- [Lab 01 — Author a Decision Log and Generate the Monthly Pre-Read's "Decisions Logged" Table](lab-01-decision-log-and-pre-read-table.md) — ~45 min. Chapters 01, 02. Author three per-decision YAML files, build the index, and render the pre-read's § 3 markdown table from the log via a short Python script. Sub-skill of Exercise 01.
+- [Lab 02 — Author and Validate Hugging Face Dataset Card YAML Frontmatter](lab-02-hf-dataset-card-frontmatter-validation.md) — ~60 min. Chapters 03, 04. Author a minimal valid HF Dataset Card with YAML frontmatter and the three AI-era promoted sections; parse it with `huggingface_hub`; run a required-field check; compute the card SHA and simulate the re-release discipline when the retrainability-status line flips. Sub-skill of Exercise 02.
+- [Lab 03 — Compute a Training-Mix SHA and Render the Model-Card § 6.1 Fragment](lab-03-training-mix-sha-and-model-card-fragment.md) — ~50 min. Chapters 06, 08. Build a training-mix composition manifest from four per-slice entries, compute the training-mix SHA deterministically via a canonical pre-image, render the model-card § 6.1 Pretraining Data markdown fragment with the SHA pinned in, and simulate the corrigendum discipline when a per-slice SHA changes. Sub-skill of Exercise 04.

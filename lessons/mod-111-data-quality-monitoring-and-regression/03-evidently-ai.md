@@ -15,7 +15,7 @@ Evidently is open source (<https://github.com/evidentlyai/evidently>, docs at <h
 
 Both are organised around a `reference` + `current` pair of datasets. That is the structural unit. Evidently does not natively model a *time-series* of slices — it models *two slices at a time*. The time axis is externally imposed by whatever schedules the TestSuite run (your pipeline, `ai-infra-mlops`'s scheduler, or the hosted Evidently Cloud UI).
 
-<!-- needs-research: Evidently has had major API iterations (0.3 → 0.4 → 0.5). Pin the Evidently version at authoring time and verify the Report / TestSuite / Metric names; the older `ColumnMapping` interface vs. the newer `DataDefinition` shape differ. -->
+Evidently's API has reshaped across major versions — notably 0.6 (January 2025) replaced `ColumnMapping` with a `DataDefinition` + `Dataset` pair, and preset / metric class names have been renamed between releases ([migration guide](https://docs.evidentlyai.com/faq/migration)). Pin the Evidently version in the contract and re-verify the `Report` / `TestSuite` / metric names against that version's docs before copying examples below.
 
 ## A minimal Report — the reference-vs-current shape
 
@@ -134,7 +134,7 @@ report.run(reference_data=reference,
 
 Pin the column mapping next to the contract; it is a load-bearing input. Changing a column from categorical to numerical silently changes the drift test from chi-square to KS and will usually invalidate your prior reference baseline.
 
-<!-- needs-research: in Evidently 0.5+, `ColumnMapping` is being superseded by a `DataDefinition` object. Verify the current class name and migration path at the pinned version. -->
+In Evidently 0.6+ (January 2025), `ColumnMapping` is superseded by a `DataDefinition` object passed alongside an explicit `Dataset` when running a Report ([migration guide](https://docs.evidentlyai.com/faq/migration)). The role of the mapping — naming which columns are numerical, categorical, text, datetime, target, prediction — is the same; the class and the surrounding call shape have moved.
 
 ## Text-column specifics
 

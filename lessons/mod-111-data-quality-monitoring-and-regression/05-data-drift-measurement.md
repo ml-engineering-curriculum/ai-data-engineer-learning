@@ -16,7 +16,7 @@ The literature is not always consistent, but the three concepts you must separat
 
 Chapter 01's distinctions are operational — this is the statistical restatement of the same boundary. *This chapter is about covariate drift*. Everything else routes to `ai-eval-engineer` / `model-evaluation-engineer`.
 
-Rabanser, Günnemann, Lipton (NeurIPS 2019) *Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift* is the canonical empirical treatment of which drift-detection methods actually catch which shifts. <!-- needs-research: cite the paper's recommendations table at authoring time rather than paraphrasing. --> Treat it as the reference you consult when you argue a threshold in a design review.
+Rabanser, Günnemann, Lipton (NeurIPS 2019) *Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift* ([arXiv:1810.11953](https://arxiv.org/abs/1810.11953)) is the canonical empirical treatment of which drift-detection methods actually catch which shifts. Their headline findings: Black-Box Shift Detection on softmax outputs (BBSDs) is the strongest single approach across the shifts tested; aggregated univariate two-sample tests (with Bonferroni correction) match multivariate kernel methods in practice; and shifts affecting a small fraction of the data (≈10%) are the hard regime where most detectors degrade. Treat it as the reference you consult when you argue a threshold in a design review.
 
 ## The test catalogue — one test, one column type
 
@@ -44,7 +44,7 @@ The tests the ML-aware tools (`whylogs`, Evidently, Deepchecks) and the general 
 - **Signature question:** how much has the probability mass shifted between the reference distribution and the current one?
 - **Returns:** a single scalar PSI.
 - **Formula:** PSI = Σ (p_cur,i − p_ref,i) · ln(p_cur,i / p_ref,i) over bins i.
-- **Threshold anchor (standard credit-risk / FICO heritage):** < 0.1 stable; 0.1–0.25 moderate; > 0.25 significant. <!-- needs-research: verify the FICO / Siddiqi origin of this threshold convention and cite it directly. --> Treat the thresholds as a strong default, not divinely-sent.
+- **Threshold anchor (credit-scorecard industry convention):** < 0.1 stable; 0.1–0.25 moderate; > 0.25 significant. The <0.1 / 0.1–0.25 / >0.25 bands are the rule-of-thumb cut-offs associated with Naeem Siddiqi's *Credit Risk Scorecards: Developing and Implementing Intelligent Credit Scoring* (Wiley, 2006); they are industry conventions, not statistical tests or regulatory requirements. Treat the thresholds as a strong default, not divinely-sent.
 - **Fails on:** zero-probability bins (fix with Laplace smoothing or a small-ε floor). Binning choice is load-bearing.
 
 ### Jensen-Shannon divergence (JSD)
@@ -81,7 +81,7 @@ The tests the ML-aware tools (`whylogs`, Evidently, Deepchecks) and the general 
 | Ordinal (document-quality bucket) | Wasserstein | Chi-square |
 | Embedding (512-d sentence embedding) | MMD or energy distance | mean-cosine-shift as a weak proxy |
 
-Evidently's default stattest chooser follows a similar logic; <!-- needs-research: confirm the exact Evidently default-stattest selection rule and cardinality-threshold at the pinned version. --> override explicitly in the `ColumnDriftMetric(column_name=…, stattest=…)` call so the choice is in the diff.
+Evidently's default stattest chooser follows a similar logic ([data-drift algorithm docs](https://docs-old.evidentlyai.com/reference/data-drift-algorithm)): for reference datasets ≤ 1 000 rows it picks KS for numeric with n_unique > 5, chi-square for 2 < n_unique ≤ 5, Z-test for binary; for reference datasets > 1 000 rows it switches to Wasserstein (threshold 0.1) for numeric with n_unique > 5 and Jensen–Shannon (threshold 0.1) for the low-cardinality case. Re-verify the rule at your pinned version, and override explicitly in the `ColumnDriftMetric(column_name=…, stattest=…)` call so the choice is in the diff.
 
 ## Sample size and why your p-value is misleading
 

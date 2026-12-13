@@ -54,7 +54,7 @@ Shape: SaaS, SQL-first, autometric catalogue plus custom-SQL metrics.
 - **Anomalo** — ML-first anomaly detection on warehouse tables.
 - **Great Expectations Cloud** — hosted side of the OSS GE project; sits closer to Soda Cloud in shape.
 
-The field changes frequently; <!-- needs-research: check vendor landing pages and the current Gartner / Forrester data-observability analyses at authoring time. --> treat the list above as a snapshot, not a rank.
+The field changes frequently (Gartner's current Magic Quadrant is for *Observability Platforms*, not data observability specifically, and the roster of leaders in the broader category has shifted year-over-year); treat the list above as a snapshot, not a rank, and consult the current vendor landing pages and analyst reports when the ranking matters.
 
 ## Where the four tools' coverage overlaps and where it diverges
 

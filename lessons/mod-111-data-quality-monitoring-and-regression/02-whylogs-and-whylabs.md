@@ -12,13 +12,13 @@ This chapter teaches what `whylogs` is, where its approximation story earns its 
 
 Exact statistics over a 10 TB slice cost 10 TB of read. Approximate statistics over the same slice cost one pass that fits in memory and produces a sketch object a few kilobytes in size. The three sketches `whylogs` leans on under the hood are from the Apache DataSketches family (<https://datasketches.apache.org/>):
 
-- **KLL sketch** — streaming quantile sketch. Gives you ε-accurate quantile queries (p50, p90, p99, arbitrary rank) over an unbounded stream in bounded memory. Error is tunable at construction; default `k=200` gives roughly ±1% rank error.
-- **HyperLogLog (HLL)** — cardinality sketch. Estimates distinct-count with bounded relative error (default around ±2%) in a few KB.
+- **KLL sketch** — streaming quantile sketch. Gives you ε-accurate quantile queries (p50, p90, p99, arbitrary rank) over an unbounded stream in bounded memory. Error is tunable at construction; Apache DataSketches' default `k=200` yields roughly 1.65% normalized rank error at 99% confidence ([KLLSketch.html](https://datasketches.apache.org/docs/KLL/KLLSketch.html)).
+- **HyperLogLog (HLL)** — cardinality sketch. Estimates distinct-count with bounded relative error in a few KB; the exact error depends on the `log_k` chosen at construction.
 - **Frequent-items sketch (Misra-Gries–style)** — tracks the top-K heavy hitters in a stream. Useful for enum-domain drift (new language code, new TLD).
 
 The first-order engineering consequence: a `whylogs` profile is a **mergeable** object. Profile the partition-0 shard; profile the partition-1 shard; `profile_0.merge(profile_1)` is the profile of the union. That property is what lets you compute a per-slice profile from distributed workers at acquisition time without a reducer.
 
-<!-- needs-research: cite the exact default `k=` for KLL and the exact HLL error bound from the whylogs source (`whylogs-python`) at authoring time; defaults change between major releases. -->
+Pin the whylogs version if you care about the exact sketch parameters; defaults are inherited from `whylogs-sketching` (the WhyLabs fork of Apache DataSketches) and can shift between major releases.
 
 ## Installing and emitting a profile
 
@@ -128,7 +128,7 @@ scores = calculate_drift_scores(
 
 Per column you receive a drift algorithm (KS for continuous, Chi-square for categorical, defaults chosen based on column type and cardinality) and a p-value / statistic. Chapter 05 goes deep on *which* test to pick when and why; this chapter's point is that the choice is **computed on sketches, not on raw data**, which is what makes it tractable on training-corpus-scale slices.
 
-<!-- needs-research: confirm the exact drift-algorithm defaults (`hellinger_distance`, `jensen_shannon_divergence`, `kolmogorov_smirnov`) and the default thresholds in `whylogs.viz.drift.column_drift_algorithms` at the pinned version. -->
+At whylogs v1.6.x the configs in `whylogs.viz.drift.column_drift_algorithms` ship with KS and Chi-square categorising p-values as DRIFT below 0.05, POSSIBLE_DRIFT between 0.05 and 0.15, NO_DRIFT above 0.15; Hellinger-distance ranges are 0–0.15 (NO_DRIFT), 0.15–0.4 (POSSIBLE_DRIFT), 0.4–1 (DRIFT). Re-check `HellingerConfig` / `ChiSquareConfig` / `KSTestConfig` at your pinned version before relying on these.
 
 ## WhyLabs — the hosted side
 

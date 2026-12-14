@@ -8,7 +8,7 @@
 
 By the end of this lab you will have:
 
-1. A `renderings.py` that produces, for a single MMLU item, the four templates the scoring harness emits (`(A)`, `A.`, `A)`, `A: `) with lowercase vs original-case variants — the eight distinct renderings per item named in Chapter 03 §"Normalisation on the hot path".
+1. A `renderings.py` that produces, for a single MMLU item, the four templates the scoring harness emits (`(A)`, `A.`, `A)`, and `A:` followed by one space) with lowercase vs original-case variants — the eight distinct renderings per item named in Chapter 03 §"Normalisation on the hot path".
 2. A `detector.py` with two in-memory exact-prompt detectors: a **naive** policy (NFC + whitespace-collapse + lowercase only) and an **aware** policy (adds letter-choice normalisation — all four letter templates collapse to a single canonical letter token).
 3. A `synthetic_docs.jsonl` of 200 synthetic training documents: 160 noise + 40 injected. The injected documents are 20 items × 2 templates (one lowercased, one with letter-prefix variant) — enough to separate the two policies.
 4. A `recall_table.md` reporting flags-per-policy for each rendering, with the Chapter 06 pass bar highlighted: **≥ 20 / 20 on each tested template** under the aware policy; a clear miss pattern under the naive policy on exactly the renderings letter-choice normalisation covers.

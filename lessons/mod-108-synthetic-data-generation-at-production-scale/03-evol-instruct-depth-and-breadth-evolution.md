@@ -75,7 +75,7 @@ Replace a general concept with a specific instance.
 Example:
 
 - Seed: `Explain how a database query is optimised.`
-- Concretising: `Explain how a query using `LEFT JOIN` across two 100M-row tables is optimised in PostgreSQL 15.`
+- Concretising: Explain how a query using `LEFT JOIN` across two 100M-row tables is optimised in PostgreSQL 15.
 
 ### 4. Increased reasoning steps
 
